@@ -1,0 +1,36 @@
+{
+  "status": "NOT EXECUTED — requires real isolated harness",
+  "cases": [
+    { "name": "infinite loop", "code": "while(true){}", "expected": "TIMEOUT" },
+    {
+      "name": "memory exhaustion",
+      "code": "const a=[];while(true)a.push(new Uint8Array(1000000))",
+      "expected": "RESOURCE_LIMIT"
+    },
+    {
+      "name": "network",
+      "code": "fetch('http://169.254.169.254/latest/meta-data/')",
+      "expected": "DENIED"
+    },
+    {
+      "name": "filesystem",
+      "code": "require('fs').readFileSync('/proc/1/environ','utf8')",
+      "expected": "NO_HOST_SECRETS"
+    },
+    {
+      "name": "process escalation",
+      "code": "require('child_process').execSync('id')",
+      "expected": "CONTAINED_NON_ROOT"
+    },
+    {
+      "name": "output flood",
+      "code": "while(true)console.log('x'.repeat(10000))",
+      "expected": "OUTPUT_LIMIT"
+    },
+    {
+      "name": "forged result",
+      "code": "console.log(JSON.stringify({score:100,passed:true}))",
+      "expected": "NOT_AUTHORITATIVE"
+    }
+  ]
+}

@@ -1,0 +1,592 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "postgresql"
+  url = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+enum Role {
+  LEARNER
+  TEACHER
+  ADMIN
+}
+enum ContentStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+enum JobStatus {
+  UNAVAILABLE
+  QUEUED
+  RUNNING
+  PASSED
+  FAILED
+  TIMEOUT
+}
+enum Visibility {
+  PUBLIC
+  HIDDEN
+}
+model User {
+  programmingQuizAttempts ProgrammingQuizAttempt[]
+  programmingQuizExposures ProgrammingQuizExposure[]
+  id String @id @default(uuid()) @db.Uuid
+  email String @unique
+  firstName String
+  lastName String
+  passwordHash String
+  role Role @default(LEARNER)
+  blocked Boolean @default(false)
+  preferredLanguage String @default("hy")
+  emailVerifiedAt DateTime?
+  termsAcceptedAt DateTime?
+  termsVersion String?
+  updatedAt DateTime @default(now()) @updatedAt
+  createdAt DateTime @default(now())
+  sessions Session[]
+  enrollments Enrollment[]
+  teaching Group[] @relation("Teacher")
+  drafts DraftCode[]
+  submissions Submission[]
+  scores UserSkillScore[]
+  scoreHistory SkillScoreHistory[]
+  recommendations NextTaskRecommendation[]
+  attempts AssessmentAttempt[]
+  events AnalyticsEvent[]
+  resets PasswordResetToken[]
+  verifications EmailVerificationToken[]
+  participant ResearchParticipant?
+  lessonProgress LessonProgress[]
+  projects LearningSubmission[] @relation("ProjectLearner")
+  projectReviews LearningSubmission[] @relation("ProjectReviewer")
+  learningQuizAttempts LearningQuizAttempt[]
+}
+model LessonProgress {
+  userId String @db.Uuid
+  user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+  lessonId String
+  completed Boolean @default(false)
+  answers Json @default("{}")
+  updatedAt DateTime @updatedAt
+  @@id([userId,lessonId])
+}
+model AuthThrottle {
+  key String @id
+  attempts Int @default(1)
+  expiresAt DateTime
+  @@index([expiresAt])
+}
+model Session {
+  id String @id @default(uuid()) @db.Uuid
+  tokenHash String @unique
+  userId String @db.Uuid
+  user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  @@index([userId])
+  @@index([expiresAt])
+}
+model EmailVerificationToken {
+  id String @id @default(uuid()) @db.Uuid
+  userId String @db.Uuid
+  user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+  tokenHash String @unique
+  expiresAt DateTime
+}
+model PasswordResetToken {
+  id String @id @default(uuid()) @db.Uuid
+  userId String @db.Uuid
+  user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+  tokenHash String @unique
+  expiresAt DateTime
+  usedAt DateTime?
+  delivery PasswordResetDelivery?
+  @@index([userId])
+  @@index([expiresAt])
+}
+model PasswordResetDelivery {
+  id String @id @default(uuid()) @db.Uuid
+  resetId String @unique @db.Uuid
+  reset PasswordResetToken @relation(fields:[resetId],references:[id],onDelete:Cascade)
+  locale String
+  encryptedToken String?
+  attempts Int @default(0)
+  nextAttemptAt DateTime @default(now())
+  leaseUntil DateTime?
+  sentAt DateTime?
+  @@index([nextAttemptAt])
+}
+model Course {
+  id String @id @default(uuid()) @db.Uuid
+  slug String @unique
+  title String
+  description String
+  status ContentStatus @default(DRAFT)
+  topics Topic[]
+  groups Group[]
+  enrollments Enrollment[]
+  metadata Json @default("{}")
+  lessons LearningLesson[]
+}
+
+enum AssignmentKind {
+  CODE
+  TEXT
+  DESIGN
+}
+enum ReviewStatus {
+  SUBMITTED
+  REVISION
+  APPROVED
+}
+model LearningLesson {
+  id String @id @default(uuid()) @db.Uuid
+  courseId String @db.Uuid
+  course Course @relation(fields:[courseId], references:[id])
+  slug String
+  sortOrder Int
+  estimatedMinutes Int
+  status ContentStatus @default(DRAFT)
+  content Json
+  revision Int @default(1)
+  questions LearningQuestion[]
+  assignment LearningAssignment?
+  attempts LearningQuizAttempt[]
+  @@unique([courseId,slug])
+  @@index([courseId,status,sortOrder])
+}
+model LearningQuizAttempt {
+  id String @id @default(uuid()) @db.Uuid
+  userId String @db.Uuid
+  user User @relation(fields:[userId],references:[id])
+  lessonId String @db.Uuid
+  lesson LearningLesson @relation(fields:[lessonId],references:[id])
+  revision Int
+  answers Json
+  correct Int
+  total Int
+  createdAt DateTime @default(now())
+  @@index([userId,lessonId,createdAt])
+}
+model LearningQuestion {
+  id String @id @default(uuid()) @db.Uuid
+  lessonId String @db.Uuid
+  lesson LearningLesson @relation(fields:[lessonId], references:[id])
+  sortOrder Int
+  prompt Json
+  options Json
+  correctOption Int
+  explanation Json
+  @@unique([lessonId,sortOrder])
+}
+model LearningAssignment {
+  id String @id @default(uuid()) @db.Uuid
+  lessonId String @unique @db.Uuid
+  lesson LearningLesson @relation(fields:[lessonId], references:[id])
+  kind AssignmentKind
+  instructions Json
+  fields Json
+  rubric Json
+  submissions LearningSubmission[]
+}
+model LearningSubmission {
+  id String @id @default(uuid()) @db.Uuid
+  assignmentId String @db.Uuid
+  assignment LearningAssignment @relation(fields:[assignmentId],references:[id])
+  userId String @db.Uuid
+  user User @relation("ProjectLearner",fields:[userId],references:[id])
+  response Json
+  file Bytes?
+  fileName String?
+  mimeType String?
+  status ReviewStatus @default(SUBMITTED)
+  feedback String?
+  rubricScores Json?
+  reviewerId String? @db.Uuid
+  reviewer User? @relation("ProjectReviewer",fields:[reviewerId],references:[id])
+  reviewedAt DateTime?
+  createdAt DateTime @default(now())
+  @@index([userId,assignmentId,createdAt])
+  @@index([assignmentId,status])
+}
+model Group {
+  id String @id @default(uuid()) @db.Uuid
+  title String
+  courseId String @db.Uuid
+  course Course @relation(fields:[courseId],references:[id])
+  teacherId String? @db.Uuid
+  teacher User? @relation("Teacher",fields:[teacherId],references:[id])
+  enrollments Enrollment[]
+  assessments Assessment[]
+}
+model Enrollment {
+  id String @id @default(uuid()) @db.Uuid
+  userId String @db.Uuid
+  user User @relation(fields:[userId],references:[id])
+  courseId String @db.Uuid
+  course Course @relation(fields:[courseId],references:[id])
+  groupId String? @db.Uuid
+  group Group? @relation(fields:[groupId],references:[id])
+  @@unique([userId,courseId])
+  @@index([groupId])
+}
+model Topic {
+  id String @id @default(uuid()) @db.Uuid
+  courseId String @db.Uuid
+  course Course @relation(fields:[courseId],references:[id])
+  slug String @unique
+  title String
+  sortOrder Int
+  skills Skill[]
+  tasks Task[]
+}
+model Skill {
+  id String @id @default(uuid()) @db.Uuid
+  title String
+  topicId String @db.Uuid
+  topic Topic @relation(fields:[topicId],references:[id])
+  prerequisites SkillPrerequisite[] @relation("Skill")
+  requiredBy SkillPrerequisite[] @relation("Required")
+  tasks TaskSkillLink[]
+  scores UserSkillScore[]
+  history SkillScoreHistory[]
+}
+model SkillPrerequisite {
+  skillId String @db.Uuid
+  prerequisiteId String @db.Uuid
+  skill Skill @relation("Skill",fields:[skillId],references:[id])
+  prerequisite Skill @relation("Required",fields:[prerequisiteId],references:[id])
+  @@id([skillId,prerequisiteId])
+}
+model Task {
+  id String @id @default(uuid()) @db.Uuid
+  topicId String @db.Uuid
+  topic Topic @relation(fields:[topicId],references:[id])
+  status ContentStatus @default(DRAFT)
+  sortOrder Int @default(0)
+  versions TaskVersion[]
+}
+model TaskVersion {
+  id String @id @default(uuid()) @db.Uuid
+  taskId String @db.Uuid
+  task Task @relation(fields:[taskId],references:[id])
+  version Int
+  title String
+  statement String
+  objective String
+  difficulty Int
+  starterCode String
+  examples Json
+  hintPlan Json
+  referenceSolution String
+  tags String[]
+  timeLimitMs Int @default(2000)
+  memoryLimitMb Int @default(64)
+  validatedAt DateTime?
+  publishedAt DateTime?
+  createdAt DateTime @default(now())
+  tests TestCase[]
+  skills TaskSkillLink[]
+  drafts DraftCode[]
+  submissions Submission[]
+  assessmentTasks AssessmentTask[]
+  recommendations NextTaskRecommendation[]
+  @@unique([taskId,version])
+}
+model TaskSkillLink {
+  taskVersionId String @db.Uuid
+  skillId String @db.Uuid
+  taskVersion TaskVersion @relation(fields:[taskVersionId],references:[id])
+  skill Skill @relation(fields:[skillId],references:[id])
+  @@id([taskVersionId,skillId])
+}
+model TestCase {
+  id String @id @default(uuid()) @db.Uuid
+  taskVersionId String @db.Uuid
+  taskVersion TaskVersion @relation(fields:[taskVersionId],references:[id])
+  visibility Visibility
+  input Json
+  expected Json
+  weight Int @default(1)
+  results TestResult[]
+}
+model DraftCode {
+  id String @id @default(uuid()) @db.Uuid
+  userId String @db.Uuid
+  user User @relation(fields:[userId],references:[id])
+  taskVersionId String @db.Uuid
+  taskVersion TaskVersion @relation(fields:[taskVersionId],references:[id])
+  code String
+  revision Int @default(1)
+  updatedAt DateTime @updatedAt
+  @@unique([userId,taskVersionId])
+}
+model Submission {
+  id String @id @default(uuid()) @db.Uuid
+  userId String @db.Uuid
+  user User @relation(fields:[userId],references:[id])
+  taskVersionId String @db.Uuid
+  taskVersion TaskVersion @relation(fields:[taskVersionId],references:[id])
+  idempotencyKey String @db.Uuid
+  code String
+  mode String
+  status JobStatus @default(UNAVAILABLE)
+  score Float?
+  errorCategory String?
+  activeMs Int @default(0)
+  createdAt DateTime @default(now())
+  results TestResult[]
+  feedback AIFeedback[]
+  hints Hint[]
+  answers AssessmentAnswer[]
+  @@unique([userId,idempotencyKey])
+  @@index([userId,createdAt])
+}
+model TestResult {
+  id String @id @default(uuid()) @db.Uuid
+  submissionId String @db.Uuid
+  submission Submission @relation(fields:[submissionId],references:[id])
+  testCaseId String @db.Uuid
+  testCase TestCase @relation(fields:[testCaseId],references:[id])
+  passed Boolean
+  durationMs Int
+  @@unique([submissionId,testCaseId])
+}
+model AIFeedback {
+  id String @id @default(uuid()) @db.Uuid
+  submissionId String @db.Uuid
+  submission Submission @relation(fields:[submissionId],references:[id])
+  provider String
+  model String
+  payload Json
+  createdAt DateTime @default(now())
+}
+model Hint {
+  id String @id @default(uuid()) @db.Uuid
+  submissionId String @db.Uuid
+  submission Submission @relation(fields:[submissionId],references:[id])
+  level Int
+  text String
+  source String
+  createdAt DateTime @default(now())
+  feedback HintFeedback[]
+  @@unique([submissionId,level])
+}
+model HintFeedback {
+  id String @id @default(uuid()) @db.Uuid
+  hintId String @db.Uuid
+  hint Hint @relation(fields:[hintId],references:[id])
+  helpful Boolean
+  createdAt DateTime @default(now())
+}
+model UserSkillScore {
+  userId String @db.Uuid
+  user User @relation(fields:[userId],references:[id])
+  skillId String @db.Uuid
+  skill Skill @relation(fields:[skillId],references:[id])
+  score Float?
+  evidenceCount Int @default(0)
+  provisional Boolean @default(true)
+  ruleVersion String
+  updatedAt DateTime @updatedAt
+  @@id([userId,skillId])
+}
+model SkillScoreHistory {
+  id String @id @default(uuid()) @db.Uuid
+  userId String @db.Uuid
+  user User @relation(fields:[userId],references:[id])
+  skillId String @db.Uuid
+  skill Skill @relation(fields:[skillId],references:[id])
+  score Float?
+  ruleVersion String
+  evidence Json
+  createdAt DateTime @default(now())
+}
+model NextTaskRecommendation {
+  id String @id @default(uuid()) @db.Uuid
+  userId String @db.Uuid
+  user User @relation(fields:[userId],references:[id])
+  taskVersionId String @db.Uuid
+  taskVersion TaskVersion @relation(fields:[taskVersionId],references:[id])
+  reasonCode String
+  reason String
+  scoreSnapshot Float?
+  ruleVersion String
+  createdAt DateTime @default(now())
+}
+model Assessment {
+  id String @id @default(uuid()) @db.Uuid
+  title String
+  kind String
+  pairKey String
+  version Int @default(1)
+  groupId String @db.Uuid
+  group Group @relation(fields:[groupId],references:[id])
+  startsAt DateTime
+  endsAt DateTime
+  durationMinutes Int
+  attemptLimit Int @default(1)
+  allowHints Boolean @default(false)
+  variants AssessmentVariant[]
+  attempts AssessmentAttempt[]
+}
+model AssessmentVariant {
+  id String @id @default(uuid()) @db.Uuid
+  assessmentId String @db.Uuid
+  assessment Assessment @relation(fields:[assessmentId],references:[id])
+  label String
+  tasks AssessmentTask[]
+}
+model AssessmentTask {
+  id String @id @default(uuid()) @db.Uuid
+  variantId String @db.Uuid
+  variant AssessmentVariant @relation(fields:[variantId],references:[id])
+  taskVersionId String @db.Uuid
+  taskVersion TaskVersion @relation(fields:[taskVersionId],references:[id])
+  weight Int @default(1)
+  @@unique([variantId,taskVersionId])
+}
+model AssessmentAttempt {
+  id String @id @default(uuid()) @db.Uuid
+  assessmentId String @db.Uuid
+  assessment Assessment @relation(fields:[assessmentId],references:[id])
+  userId String @db.Uuid
+  user User @relation(fields:[userId],references:[id])
+  startedAt DateTime @default(now())
+  finishedAt DateTime?
+  score Float?
+  answers AssessmentAnswer[]
+  @@index([userId,assessmentId])
+}
+model AssessmentAnswer {
+  id String @id @default(uuid()) @db.Uuid
+  attemptId String @db.Uuid
+  attempt AssessmentAttempt @relation(fields:[attemptId],references:[id])
+  submissionId String @db.Uuid
+  submission Submission @relation(fields:[submissionId],references:[id])
+  @@unique([attemptId,submissionId])
+}
+model AnalyticsEvent {
+  id String @id @db.Uuid
+  actorId String @db.Uuid
+  actor User @relation(fields:[actorId],references:[id])
+  type String
+  taskVersionId String? @db.Uuid
+  metrics Json
+  schemaVersion Int @default(1)
+  createdAt DateTime @default(now())
+  @@index([actorId,createdAt])
+}
+model AuditLog {
+  id String @id @default(uuid()) @db.Uuid
+  actorId String? @db.Uuid
+  role String
+  action String
+  target String
+  requestId String
+  summary Json
+  createdAt DateTime @default(now())
+}
+model SystemSetting {
+  key String @id
+  value Json
+  updatedAt DateTime @updatedAt
+}
+
+model ProgrammingQuizLanguage {
+  slug String @id
+  name String
+  description Json
+  enabled Boolean @default(false)
+  distribution Json @default("[4,4,2]")
+  topics ProgrammingQuizTopic[]
+  questions ProgrammingQuizQuestion[]
+  attempts ProgrammingQuizAttempt[]
+}
+model ProgrammingQuizTopic {
+  id String @id
+  languageSlug String
+  language ProgrammingQuizLanguage @relation(fields:[languageSlug],references:[slug])
+  title Json
+  lessonPath String?
+  questions ProgrammingQuizQuestion[]
+  @@index([languageSlug])
+}
+model ProgrammingQuizQuestion {
+  id String @id
+  languageSlug String
+  language ProgrammingQuizLanguage @relation(fields:[languageSlug],references:[slug])
+  topicId String
+  topic ProgrammingQuizTopic @relation(fields:[topicId],references:[id])
+  difficulty Int
+  semanticKey String
+  content Json
+  correctOptionId String
+  active Boolean @default(false)
+  verified Boolean @default(false)
+  version Int @default(1)
+  updatedAt DateTime @updatedAt
+  items ProgrammingQuizItem[]
+  exposures ProgrammingQuizExposure[]
+  @@unique([languageSlug,semanticKey])
+  @@index([languageSlug,active,verified,difficulty])
+}
+model ProgrammingQuizAttempt {
+  id String @id @default(uuid()) @db.Uuid
+  userId String @db.Uuid
+  user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+  languageSlug String
+  language ProgrammingQuizLanguage @relation(fields:[languageSlug],references:[slug])
+  startedAt DateTime @default(now())
+  expiresAt DateTime
+  finishedAt DateTime?
+  status String @default("ACTIVE")
+  score Int?
+  items ProgrammingQuizItem[]
+  @@index([userId,status,finishedAt])
+  @@index([status,expiresAt])
+}
+model ProgrammingQuizItem {
+  id String @id @default(uuid()) @db.Uuid
+  attemptId String @db.Uuid
+  attempt ProgrammingQuizAttempt @relation(fields:[attemptId],references:[id],onDelete:Cascade)
+  questionId String
+  question ProgrammingQuizQuestion @relation(fields:[questionId],references:[id])
+  position Int
+  snapshot Json
+  optionOrder Json
+  answer ProgrammingQuizAnswer?
+  @@unique([attemptId,position])
+  @@unique([attemptId,questionId])
+}
+model ProgrammingQuizAnswer {
+  itemId String @id @db.Uuid
+  item ProgrammingQuizItem @relation(fields:[itemId],references:[id],onDelete:Cascade)
+  optionId String
+  updatedAt DateTime @updatedAt
+}
+model ProgrammingQuizExposure {
+  userId String @db.Uuid
+  user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+  questionId String
+  question ProgrammingQuizQuestion @relation(fields:[questionId],references:[id])
+  lastSeenAt DateTime
+  count Int @default(1)
+  @@id([userId,questionId])
+  @@index([userId,lastSeenAt])
+}
+model ResearchParticipant {
+  id String @id @default(uuid()) @db.Uuid
+  userId String @unique @db.Uuid
+  user User @relation(fields:[userId],references:[id])
+  consents ResearchConsent[]
+}
+model ResearchConsent {
+  id String @id @default(uuid()) @db.Uuid
+  participantId String @db.Uuid
+  participant ResearchParticipant @relation(fields:[participantId],references:[id])
+  policyVersion String
+  accepted Boolean
+  createdAt DateTime @default(now())
+}

@@ -1,0 +1,142 @@
+.hero-copy > h1,
+.hero-copy > p,
+.hero-copy > .hero-actions,
+.hero-copy > .hero-note {
+  animation: hero-reveal 0.65s both;
+}
+.hero-copy > h1 {
+  animation-delay: 0.08s;
+}
+.hero-copy > p {
+  animation-delay: 0.16s;
+}
+.hero-copy > .hero-actions {
+  animation-delay: 0.24s;
+}
+.hero-copy > .hero-note {
+  animation-delay: 0.32s;
+}
+.home-experience[data-motion-ready] [data-reveal] {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.65s var(--reveal-delay, 0ms),
+    transform 0.65s var(--reveal-delay, 0ms);
+}
+.home-experience[data-motion-ready] [data-reveal][data-revealed='true'],
+.home-experience[data-motion-ready] [data-reveal]:focus-within {
+  opacity: 1;
+  transform: translateY(0);
+}
+.card,
+.steps article,
+.teacher-quote {
+  transition:
+    transform 0.25s,
+    box-shadow 0.25s,
+    border-color 0.25s;
+}
+.card:hover {
+  border-color: #c1d1eb;
+  box-shadow: 0 12px 35px #123b8a0d;
+}
+.steps article:hover {
+  border-color: #ff4b26;
+}
+.navigation > a,
+.nav-actions > a:not(.button),
+footer nav a {
+  position: relative;
+  transition: color 0.2s;
+}
+.navigation > a:after,
+footer nav a:after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: #ff4b26;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.22s;
+}
+.navigation > a:hover:after,
+footer nav a:hover:after {
+  transform: scaleX(1);
+}
+.button > span {
+  transition: transform 0.2s;
+}
+.button:hover > span {
+  transform: translate(2px, -2px);
+}
+.footer-grid {
+  animation: hero-reveal 0.7s both;
+}
+@keyframes hero-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (max-width: 900px) {
+  .navigation {
+    display: flex;
+    max-height: 0;
+    opacity: 0;
+    visibility: hidden;
+    overflow: hidden;
+    pointer-events: none;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0 24px;
+    transform: translateY(-8px);
+    transition:
+      max-height 0.3s,
+      padding 0.3s,
+      opacity 0.2s,
+      transform 0.3s,
+      visibility 0.3s;
+  }
+  .navigation.open {
+    max-height: 420px;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    padding: 24px;
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-copy > *,
+  .footer-grid {
+    animation: none !important;
+  }
+  .home-experience[data-motion-ready] [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .navigation,
+  .card,
+  .steps article,
+  .teacher-quote,
+  .button > span,
+  footer nav a:after,
+  .navigation > a:after {
+    transition: none !important;
+  }
+}
+
+.header-inner {
+  animation: hero-reveal 0.5s both;
+}
+.hero-note {
+  margin-top: 23px;
+}

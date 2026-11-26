@@ -1,0 +1,37 @@
+name: checks
+on: [push, pull_request]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16.9-alpine
+        env:
+          POSTGRES_USER: armtec_ci
+          POSTGRES_PASSWORD: local-ci-only-not-a-deployment-secret
+          POSTGRES_DB: armtec_ci
+        ports: ['5432:5432']
+        options: --health-cmd="pg_isready -U armtec_ci" --health-interval=5s --health-retries=10
+    env:
+      DATABASE_URL: postgresql://armtec_ci:local-ci-only-not-a-deployment-secret@localhost:5432/armtec_ci
+      DIRECT_URL: postgresql://armtec_ci:local-ci-only-not-a-deployment-secret@localhost:5432/armtec_ci
+      APP_BASE_URL: http://localhost:3000
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: corepack enable
+      # Lockfile is not yet available because local registry access was blocked.
+      # Switch to --frozen-lockfile immediately after generating/reviewing it.
+      - run: pnpm install --no-frozen-lockfile
+      - run: pnpm db:generate
+      - run: pnpm exec prisma validate
+      - run: pnpm db:deploy
+      - run: pnpm db:seed
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm build
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm test:e2e

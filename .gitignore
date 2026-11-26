@@ -1,0 +1,17 @@
+node_modules/
+.next/
+.next-build/
+.next-dev/
+.next-dev-login/
+.next-build-login-check/
+dist/
+coverage/
+.env
+.env.*
+!.env.example
+*.log
+playwright-report/
+test-results/
+*.tsbuildinfo
+backups/
+.cache/

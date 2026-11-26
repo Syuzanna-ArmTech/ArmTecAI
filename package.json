@@ -1,0 +1,51 @@
+{
+  "name": "armtec-ai",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "packageManager": "pnpm@10.11.0",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "concurrently -n web,api \"corepack pnpm --filter @armtec/web dev\" \"corepack pnpm --filter @armtec/api dev\"",
+    "build": "corepack pnpm --filter @armtec/shared build && corepack pnpm --filter @armtec/api build && corepack pnpm --filter @armtec/web build",
+    "typecheck": "corepack pnpm -r typecheck",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "test": "node --test tests/*.test.mjs",
+    "db:generate": "prisma generate",
+    "db:setup": "node scripts/db-setup.mjs",
+    "db:check": "node scripts/db-setup.mjs --check",
+    "db:migrate": "prisma migrate dev",
+    "db:deploy": "prisma migrate deploy",
+    "db:seed": "tsx prisma/seed.ts",
+    "admin:create": "tsx scripts/create-admin.ts",
+    "test:e2e": "playwright test",
+    "test:auth": "corepack pnpm --filter @armtec/api build && node scripts/test-auth.mjs",
+    "db:seed:learning": "tsx prisma/seed-learning.ts",
+    "test:courses": "corepack pnpm --filter @armtec/api build && node scripts/test-courses.mjs",
+    "db:seed:quizzes": "tsx prisma/seed-programming-quizzes.ts",
+    "test:quizzes": "corepack pnpm --filter @armtec/api build && node scripts/test-programming-quizzes.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "9.28.0",
+    "@playwright/test": "1.52.0",
+    "@types/node": "22.15.29",
+    "concurrently": "9.1.2",
+    "eslint": "9.28.0",
+    "prettier": "3.5.3",
+    "prisma": "6.8.2",
+    "tsx": "4.19.4",
+    "typescript": "5.8.3",
+    "typescript-eslint": "8.33.0"
+  },
+  "dependencies": {
+    "@prisma/client": "6.8.2",
+    "argon2": "0.43.0",
+    "dotenv": "16.5.0"
+  },
+  "prisma": {
+    "seed": "tsx prisma/seed.ts"
+  }
+}

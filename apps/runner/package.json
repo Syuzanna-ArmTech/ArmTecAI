@@ -1,0 +1,9 @@
+{
+  "name": "@armtec/runner",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test ../../tests/runner-contract.test.mjs",
+    "typecheck": "node --check src/launcher.mjs"
+  }
+}

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="300" viewBox="0 0 600 300" fill="none">
+  <defs>
+    <linearGradient id="surface" x1="120" y1="60" x2="460" y2="270" gradientUnits="userSpaceOnUse"><stop stop-color="#fff"/><stop offset="1" stop-color="#dce9fd"/></linearGradient>
+    <linearGradient id="screen" x1="170" y1="70" x2="390" y2="240" gradientUnits="userSpaceOnUse"><stop stop-color="#213b65"/><stop offset="1" stop-color="#152039"/></linearGradient>
+    <linearGradient id="glass"><stop stop-color="white" stop-opacity=".98"/><stop offset="1" stop-color="#edf4ff" stop-opacity=".95"/></linearGradient>
+    <radialGradient id="light"><stop stop-color="#3983f0" stop-opacity=".15"/><stop offset="1" stop-color="#3983f0" stop-opacity="0"/></radialGradient>
+    <filter id="shadow" x="-50%" y="-40%" width="200%" height="200%"><feDropShadow dy="12" stdDeviation="10" flood-color="#1645a0" flood-opacity=".17"/></filter>
+  </defs>
+  <ellipse cx="310" cy="169" rx="248" ry="125" fill="url(#light)"/>
+  <path d="m80 249 213-67 228 59-213 51-228-43Z" fill="#3983f0" opacity=".07"/>
+  <g filter="url(#shadow)" transform="translate(144 60) rotate(-4)">
+    <rect width="290" height="196" rx="19" fill="url(#surface)" stroke="white" stroke-width="2"/>
+    <rect x="10" y="10" width="270" height="176" rx="12" fill="url(#screen)"/>
+    <path d="M10 37h270" stroke="#5e7ba5" stroke-opacity=".4"/>
+    <circle cx="24" cy="24" r="3" fill="#ff881f"/><circle cx="35" cy="24" r="3" fill="#8fb7f4"/><circle cx="46" cy="24" r="3" fill="#bed5f6"/>
+    <text x="68" y="28" fill="#d6e6ff" font-family="Arial,sans-serif" font-size="10">App.js</text>
+    <path d="M46 47v125" stroke="#5e7ba5" stroke-opacity=".4"/>
+    <g stroke="#7492bb" stroke-width="3" stroke-linecap="round"><path d="M25 62h6m-6 21h6m-6 21h6m-6 21h6m-6 21h6"/></g>
+    <path d="M63 62h31m11 0h68m-99 21h77m10 0h45m-119 21h49m10 0h78m-151 21h94m10 0h47m-140 21h54" stroke="#8fb7f4" stroke-width="5" stroke-linecap="round"/>
+    <path d="M106 62h46m-30 42h31m-38 42h28" stroke="#ffb571" stroke-width="5" stroke-linecap="round"/>
+    <path d="M115 199h63l15 13H99l16-13Z" fill="#c6d9f5"/><path d="M89 213h114" stroke="#a9c5ed" stroke-width="7" stroke-linecap="round"/>
+  </g>
+  <g filter="url(#shadow)" transform="translate(395 89) rotate(7)">
+    <rect width="126" height="142" rx="18" fill="url(#glass)" stroke="white" stroke-width="2"/>
+    <rect x="33" y="-6" width="60" height="17" rx="7" fill="#d6e5fc" stroke="white"/>
+    <g stroke="#3983f0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m17 38 5 5 9-11m-14 36 5 5 9-11m-14 36 5 5 9-11"/></g>
+    <path d="M43 38h61M43 68h50M43 98h58" stroke="#b7cef0" stroke-width="5" stroke-linecap="round"/>
+    <rect x="17" y="115" width="92" height="13" rx="6.5" fill="#3983f0" fill-opacity=".13"/><path d="M23 121h58" stroke="#3983f0" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <g filter="url(#shadow)" transform="translate(92 153) rotate(-8)">
+    <rect width="102" height="90" rx="18" fill="url(#glass)" stroke="white" stroke-width="2"/>
+    <path d="M31 64h40a7 7 0 0 0 7-7v-8M24 49v8a7 7 0 0 0 7 7" stroke="#3983f0" stroke-width="3" stroke-linecap="round"/>
+    <path d="M51 48V23m-10 9 10-10 10 10" stroke="#ff881f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M36 76h30" stroke="#bed3f3" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <g filter="url(#shadow)" transform="translate(315 17) rotate(8)">
+    <rect width="101" height="50" rx="14" fill="url(#glass)" stroke="white" stroke-width="2"/>
+    <path d="m25 15-10 10 10 10m51-20 10 10-10 10M57 13l-9 25" stroke="#3983f0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

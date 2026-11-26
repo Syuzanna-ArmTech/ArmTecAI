@@ -1,0 +1,22 @@
+{
+  "course": {
+    "javascript": {
+      "source": {
+        "title": "JavaScript․ գաղափարից մինչև լուծում",
+        "description": "Տասը թեմա, երեք բարդության մակարդակ և գործնական խնդիրներ։"
+      },
+      "en": {
+        "title": "JavaScript: from idea to solution",
+        "description": "Ten topics, three difficulty levels and practical problems."
+      },
+      "ru": {
+        "title": "JavaScript: от идеи к решению",
+        "description": "Десять тем, три уровня сложности и практические задачи."
+      }
+    }
+  },
+  "topic": {},
+  "skill": {},
+  "taskVersion": {},
+  "assessment": {}
+}

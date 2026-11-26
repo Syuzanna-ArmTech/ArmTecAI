@@ -1,0 +1,230 @@
+﻿.cinematic-hero {
+  --scene-blue: #1685ff;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 86% 30%, #1685ff20, transparent 42%),
+    radial-gradient(ellipse at 63% 51%, #ff4b2611, transparent 35%),
+    linear-gradient(115deg, #06152f 0%, #081d49 55%, #123b8a 100%);
+  padding-bottom: 20px;
+}
+.cinematic-hero:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(transparent 98%, #82b8ff08 100%),
+    linear-gradient(90deg, transparent 98%, #82b8ff08 100%);
+  background-size: 70px 70px;
+  mask-image: linear-gradient(transparent, #0008, transparent);
+}
+.cinematic-hero .cinematic-grid {
+  display: grid;
+  grid-template-columns: 43% 57%;
+  align-items: center;
+  gap: 0;
+  min-height: 700px;
+  padding-top: 62px;
+  padding-bottom: 45px;
+  max-width: 1440px;
+}
+.cinematic-hero .hero-copy {
+  position: relative;
+  z-index: 2;
+  padding-right: 12px;
+  animation: cinematic-enter 0.9s both;
+}
+.cinematic-hero .hero-copy h1 {
+  font-size: clamp(2.4rem, 3.6vw, 3.75rem);
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  word-break: normal;
+  overflow-wrap: normal;
+  hyphens: none;
+  margin: 0 0 20px;
+  font-weight: 800;
+}
+.cinematic-hero .hero-copy h1 span,
+.cinematic-hero .hero-copy h1 em {
+  display: block;
+}
+.cinematic-hero .hero-copy h1 em {
+  background: linear-gradient(110deg, #ff9a56, #ff4b26 80%);
+  color: transparent;
+  background-clip: text;
+  font-style: normal;
+  margin-top: 6px;
+}
+.cinematic-hero .hero-copy > p {
+  font-size: 16px;
+  line-height: 1.9;
+  max-width: 510px;
+  color: #c7d8ef;
+  margin-bottom: 28px;
+}
+.cinematic-hero .hero-actions {
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.cinematic-hero .hero-actions .button {
+  min-height: 51px;
+  padding: 14px 20px;
+  font-size: 14px;
+  background: linear-gradient(135deg, #ff4b26, #ff792c);
+  color: #07152d;
+  box-shadow: 0 8px 30px #ff4b2629;
+  border: 1px solid #ff916e;
+}
+.cinematic-hero .hero-actions .secondary {
+  color: #e0edff;
+  background: linear-gradient(135deg, #23487a66, #10284f66);
+  border: 1px solid #94b9ed50;
+  box-shadow: none;
+}
+.cinematic-hero .hero-actions .button:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.09);
+}
+.cinematic-visual {
+  min-width: 0;
+  position: relative;
+  margin-left: -12px;
+  margin-right: -38px;
+  animation: cinematic-enter 1.2s 0.15s both;
+}
+.laptop-scene {
+  position: relative;
+  height: 620px;
+  touch-action: pan-y;
+  min-width: 0;
+}
+.scene-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.8s;
+  position: absolute;
+  inset: 0;
+}
+.scene-canvas.ready {
+  opacity: 1;
+}
+.hero-3d-fallback {
+  width: 100%;
+  height: 100%;
+  min-height: 360px;
+  display: grid;
+  place-items: center;
+}
+.hero-3d-fallback svg {
+  display: block;
+  width: 100%;
+  max-height: 620px;
+  filter: drop-shadow(0 20px 40px #0005);
+}
+@keyframes cinematic-enter {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 1100px) {
+  .cinematic-hero .cinematic-grid {
+    grid-template-columns: 45% 55%;
+    min-height: 620px;
+  }
+  .cinematic-hero .hero-copy h1 {
+    font-size: clamp(2.4rem, 3.6vw, 3.75rem);
+    letter-spacing: -1.6px;
+  }
+  .cinematic-hero .hero-copy > p {
+    font-size: 14px;
+  }
+  .laptop-scene {
+    height: 550px;
+  }
+  .cinematic-visual {
+    margin-right: -25px;
+  }
+  .cinematic-hero .hero-actions .button {
+    font-size: 12px;
+    padding: 12px 14px;
+  }
+}
+@media (max-width: 760px) {
+  .cinematic-hero .cinematic-grid {
+    grid-template-columns: 1fr;
+    padding-top: 48px;
+    padding-bottom: 12px;
+    gap: 12px;
+    min-height: 0;
+  }
+  .cinematic-hero .hero-copy {
+    padding: 0;
+  }
+  .cinematic-hero .hero-copy h1 {
+    font-size: clamp(2rem, 5.8vw, 2.75rem);
+    letter-spacing: -1.3px;
+    line-height: 1.12;
+  }
+  .cinematic-hero .hero-copy > p {
+    font-size: 14px;
+    max-width: 560px;
+  }
+  .cinematic-visual {
+    margin: 0 -12px;
+  }
+  .laptop-scene {
+    height: 440px;
+  }
+  .cinematic-hero {
+    padding-bottom: 16px;
+  }
+}
+@media (max-width: 400px) {
+  .laptop-scene {
+    height: 390px;
+  }
+  .cinematic-hero .hero-actions .button {
+    font-size: 11px;
+    padding: 12px;
+  }
+  .cinematic-hero .hero-copy h1 {
+    font-size: clamp(1.9rem, 8.4vw, 2.1rem);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cinematic-hero *,
+  .cinematic-hero *:before,
+  .cinematic-hero *:after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+.cinematic-hero .hero-copy > * {
+  animation: cinematic-enter 0.8s both;
+}
+.cinematic-hero .hero-copy > h1 {
+  animation-delay: 0.1s;
+}
+.cinematic-hero .hero-copy > p {
+  animation-delay: 0.2s;
+}
+.cinematic-hero .hero-copy > .hero-actions {
+  animation-delay: 0.3s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cinematic-hero .hero-copy > * {
+    animation: none !important;
+  }
+}

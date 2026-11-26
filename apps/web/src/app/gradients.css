@@ -1,0 +1,293 @@
+﻿:root {
+  --page-gradient: linear-gradient(
+    100deg,
+    #ffffff 0%,
+    #f2f7ff 45%,
+    #dfebff 100%
+  );
+  --gradient-blue: linear-gradient(
+    135deg,
+    #081d49 0%,
+    #0d2f6b 48%,
+    #123b8a 100%
+  );
+  --gradient-blue-rich:
+    radial-gradient(ellipse at 85% 20%, #1b4faf66, transparent 55%),
+    linear-gradient(125deg, #081d49, #123b8a);
+  --gradient-light: var(--page-gradient);
+  --gradient-card: linear-gradient(145deg, #fff, #f7faff);
+  --gradient-orange: linear-gradient(135deg, #ff4b26, #ff6a3d);
+  --gradient-orange-hover: linear-gradient(135deg, #e93d19, #ff5b2e);
+  --gradient-dark-panel: linear-gradient(145deg, #153c76, #0b2555);
+}
+html,
+body {
+  background: var(--page-gradient);
+  background-attachment: fixed;
+}
+body {
+  min-height: 100svh;
+}
+.app-main,
+.learning-main,
+.auth-layout,
+.public-page,
+.gradient-light {
+  background: transparent;
+}
+.gradient-dark,
+.surface-section.gradient-dark,
+footer,
+.footer,
+.sidebar,
+.auth-story {
+  background: var(--gradient-blue-rich);
+}
+.tone-dark {
+  color: #fff;
+}
+.tone-dark h1,
+.tone-dark h2,
+.tone-dark h3 {
+  color: #fff;
+}
+.tone-dark p,
+.tone-dark .hero-note,
+.tone-dark .hero-note strong {
+  color: #d4e2fb;
+}
+.tone-dark .eyebrow,
+.tone-dark .text-button {
+  color: #d9e7ff;
+}
+.tone-dark em,
+.hero h1 em {
+  color: #ff997b;
+}
+.hero-section {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+.hero-section:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 68% 45%, #2864d933, transparent 50%),
+    radial-gradient(ellipse at 5% 95%, #ff4b261a, transparent 40%);
+}
+.hero-section .hero {
+  background: transparent;
+}
+.header,
+.site-header,
+.app-topbar {
+  background-image: var(--page-gradient);
+  background-attachment: fixed;
+}
+.button {
+  background: var(--gradient-orange);
+  color: #361409;
+  box-shadow: 0 8px 22px #ff4b2626;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s,
+    filter 0.2s;
+}
+.button:hover:not(:disabled) {
+  background: var(--gradient-orange-hover);
+  color: #260c04;
+  box-shadow: 0 12px 28px #ff4b2638;
+  transform: translateY(-2px);
+}
+.button.secondary {
+  background: var(--gradient-card);
+  color: #123b8a;
+  border-color: #b9ccea;
+  box-shadow: 0 6px 20px #081d4908;
+}
+.tone-dark .button.secondary {
+  background: linear-gradient(135deg, #ffffff18, #ffffff08);
+  color: #fff;
+  border-color: #ffffff55;
+}
+.hero-note .avatars,
+.assistant-spark {
+  background: var(--gradient-orange);
+  color: #361409;
+}
+.card,
+.steps article,
+.teacher-quote,
+.sample-course-card,
+.course-overview-card,
+.course-lessons li > a,
+.lesson-sidebar,
+.lesson-example,
+.lesson-question,
+.lesson-next-prev > a,
+.lesson-assistant,
+.lesson-chat-message {
+  background: var(--gradient-card);
+}
+.card,
+.sample-course-card,
+.lesson-sidebar,
+.lesson-assistant {
+  box-shadow: 0 15px 45px #081d4909;
+}
+
+.course-lessons li > a:hover {
+  background: linear-gradient(135deg, #fff, #eaf1ff);
+}
+
+.tone-dark .skill-preview {
+  background: var(--gradient-dark-panel);
+  color: #fff;
+  border: 1px solid #ffffff25;
+  box-shadow: 0 24px 70px #020c2d33;
+}
+.tone-dark .skill-preview p {
+  color: #d0dff7;
+}
+.tone-dark .pill {
+  background: linear-gradient(135deg, #ffffff18, #ffffff0a);
+  color: #dbe8ff;
+  border-color: #ffffff30;
+}
+.tone-dark .skill-row strong {
+  color: #fff;
+}
+progress::-webkit-progress-value {
+  background: var(--gradient-orange);
+}
+progress::-moz-progress-bar {
+  background: var(--gradient-orange);
+}
+
+.lesson-code {
+  background: linear-gradient(150deg, #102a55, #071a3c);
+}
+
+.lesson-code-label {
+  background-image: linear-gradient(100deg, #18376a, #0b2550);
+}
+.learning-heading,
+.course-detail-header,
+.lesson-header {
+  background: var(--gradient-blue-rich);
+  color: #fff;
+  border-radius: 18px;
+  padding: 34px;
+}
+.learning-heading {
+  gap: 32px;
+}
+.learning-heading h1,
+.course-detail-header h1,
+.lesson-header h1 {
+  color: #fff;
+}
+.learning-heading > div > p,
+.course-detail-header > div > p,
+.lesson-header > p {
+  color: #d3e1f8;
+}
+.learning-heading .eyebrow,
+.course-detail-header .eyebrow,
+.lesson-header .lesson-section-kicker {
+  color: #c7dcff;
+}
+.course-overview-card {
+  color: #091a3b;
+}
+.course-overview-card p {
+  color: #526684;
+}
+.course-card-art,
+.learning-outcomes {
+  background: var(--gradient-blue-rich);
+}
+.learning-outcomes {
+  margin-top: 28px;
+}
+.course-card-art > strong {
+  color: #ff997b;
+}
+.lesson-objectives,
+.question-number,
+.assistant-source-note,
+.lesson-example-output,
+.lesson-chat-message.user {
+  background: linear-gradient(135deg, #eef4ff, #f7faff);
+}
+.lesson-key-notes,
+.lesson-main #practice,
+.lesson-finish {
+  background: var(--gradient-blue);
+  color: #fff;
+  border-radius: 14px;
+  padding: 28px;
+}
+.lesson-key-notes h2,
+.lesson-main #practice h2,
+.lesson-finish h2 {
+  color: #fff;
+}
+.lesson-main #practice p,
+.lesson-main #practice summary,
+.lesson-finish p,
+.lesson-complete > span {
+  color: inherit;
+}
+.assistant-actions button {
+  background: var(--gradient-card);
+}
+.lesson-sidebar nav > a[aria-current='page'],
+.course-meta .pill {
+  background: linear-gradient(135deg, #eaf1ff, #f7faff);
+}
+.auth-form,
+.auth-card,
+.panel,
+.topbar {
+  background-image: var(--gradient-card);
+}
+footer,
+.footer {
+  border-top: 1px solid #ffffff20;
+}
+.gradient-dark :focus-visible {
+  outline-color: #ffb29c;
+}
+@media (max-width: 800px) {
+  .learning-heading,
+  .course-detail-header,
+  .lesson-header {
+    padding: 25px;
+  }
+}
+@media (max-width: 520px) {
+  .learning-heading,
+  .course-detail-header,
+  .lesson-header {
+    padding: 22px 18px;
+    border-radius: 13px;
+  }
+  .lesson-key-notes,
+  .lesson-main #practice,
+  .lesson-finish {
+    padding: 22px 18px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
+  .button:hover:not(:disabled) {
+    transform: none;
+  }
+}

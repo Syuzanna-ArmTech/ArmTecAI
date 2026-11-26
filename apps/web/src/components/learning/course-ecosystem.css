@@ -1,0 +1,283 @@
+.course-ecosystem {
+  position: relative;
+  justify-self: center;
+  width: min(100%, 450px);
+  aspect-ratio: 1.12;
+  --ecosystem-scale: 0.65;
+  --parallax-x: 0deg;
+  --parallax-y: 0deg;
+  isolation: isolate;
+}
+.ecosystem-aura {
+  position: absolute;
+  inset: 0 -5%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse,
+    #1685ff38,
+    #1685ff0c 52%,
+    transparent 72%
+  );
+  pointer-events: none;
+}
+.ecosystem-perspective {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 580px;
+  height: 470px;
+  margin: -235px 0 0 -290px;
+  transform: scale(var(--ecosystem-scale));
+  perspective: 1100px;
+}
+.ecosystem-world {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--parallax-x)) rotateY(var(--parallax-y));
+}
+.ecosystem-course {
+  position: absolute;
+  left: calc(50% - 73px);
+  top: calc(50% - 55px);
+  width: 146px;
+  height: 110px;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.ecosystem-card {
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid #8fc7ff9c;
+  border-radius: 21px;
+  background: linear-gradient(145deg, #3d77bfe8, #123b8af5 46%, #081d49fc);
+  color: #fff;
+  box-shadow:
+    inset 0 1px 0 #ffffff55,
+    inset 0 -6px 12px #020d2955,
+    0 14px 28px #020b284f,
+    0 0 22px #1685ff20;
+  transform: translateZ(4px);
+  transition:
+    filter 280ms,
+    box-shadow 280ms,
+    border-color 280ms,
+    transform 280ms;
+  text-decoration: none;
+}
+.ecosystem-card::before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border: 1px solid #ffffff0f;
+  border-radius: 16px;
+  pointer-events: none;
+}
+.ecosystem-card:hover,
+.ecosystem-card:focus-visible {
+  color: white;
+  filter: brightness(1.16);
+  border-color: #ff9868;
+  box-shadow:
+    inset 0 1px 0 #ffffff77,
+    0 14px 35px #020b2855,
+    0 0 28px #1685ff66,
+    0 0 14px #ff4b264d;
+  transform: translateZ(12px) translateY(-3px);
+  outline: 2px solid #ff9868;
+  outline-offset: 4px;
+}
+.ecosystem-course-label {
+  font-size: 21px;
+  line-height: 1.15;
+  font-weight: 750;
+  white-space: nowrap;
+  letter-spacing: -0.02em;
+}
+.ecosystem-course-icon {
+  display: grid;
+  place-items: center;
+  height: 51px;
+  color: #9bd0ff;
+}
+.ecosystem-course-icon svg {
+  width: 60px;
+  height: 48px;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.ecosystem-js {
+  display: grid;
+  place-items: center;
+  width: 45px;
+  height: 43px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #ff792c, #ff4b26);
+  color: white;
+  font: 800 26px/1 monospace;
+  box-shadow: 0 4px 20px #ff4b2640;
+}
+.ecosystem-smm .ecosystem-course-icon,
+.ecosystem-graphic-design .ecosystem-course-icon {
+  color: #ff9c70;
+}
+.ecosystem-card-edge {
+  position: absolute;
+  inset: auto 29% -3px;
+  height: 3px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #1685ff, #ff792c);
+  box-shadow: 0 0 12px #1685ff77;
+}
+.ecosystem-atom {
+  transform-origin: 32px 24px;
+  animation: ecosystem-atom 24s linear infinite;
+}
+.course-ecosystem[data-motion='paused'] .ecosystem-atom {
+  animation-play-state: paused;
+}
+.ecosystem-hub {
+  position: absolute;
+  left: calc(50% - 83px);
+  top: calc(50% - 83px);
+  width: 166px;
+  height: 166px;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+.ecosystem-hub-layer,
+.ecosystem-hub-glass,
+.ecosystem-hub-core {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+}
+.ecosystem-hub-layer {
+  transform: translateZ(-25px) translateY(10px);
+  border: 2px solid #1685ffb3;
+  background: linear-gradient(140deg, #123b8a, #081d49);
+  box-shadow:
+    0 16px 28px #020b2866,
+    0 0 36px #1685ff50;
+}
+.ecosystem-hub-glass {
+  inset: -12px;
+  transform: translateZ(-10px);
+  border: 1px solid #b6deff88;
+  background: linear-gradient(135deg, #b7dcff35, #1685ff06 60%, #ff792c22);
+  box-shadow: inset 0 0 20px #d2e9ff12;
+}
+.ecosystem-hub-core {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  transform: translateZ(8px);
+  border: 2px solid #82bfff;
+  color: #fff;
+  background: radial-gradient(
+    ellipse at 35% 15%,
+    #4687cf,
+    #123b8a 45%,
+    #081d49 90%
+  );
+  box-shadow:
+    inset 0 3px 18px #b1dfff40,
+    inset 0 -8px 15px #020b2870,
+    0 0 30px #1685ff4d;
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+.ecosystem-hub-core small {
+  font-size: 14px;
+  color: #c3ddfc;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+}
+.ecosystem-hub-mark {
+  position: relative;
+  color: #ff9868;
+  font: 800 43px/1 sans-serif;
+  text-shadow: 0 0 20px #ff792c55;
+}
+.ecosystem-hub-mark > span {
+  position: absolute;
+  width: 10px;
+  height: 3px;
+  right: -8px;
+  top: 19px;
+  background: #ff792c;
+  transform: rotate(-35deg);
+}
+.ecosystem-track {
+  position: absolute;
+  left: calc(50% - 225px);
+  top: calc(50% - 160px);
+  width: 450px;
+  height: 320px;
+  border: 1px solid #73b9ff38;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.ecosystem-track-blue {
+  transform: translateZ(-60px) rotateX(34deg) rotateZ(-18deg);
+  box-shadow: 0 0 18px #1685ff10;
+}
+.ecosystem-track-orange {
+  transform: translateZ(-80px) rotateX(-28deg) rotateZ(22deg);
+  border-color: #ff792c30;
+  width: 430px;
+  left: calc(50% - 215px);
+}
+.ecosystem-floor {
+  position: absolute;
+  bottom: 1%;
+  left: 22%;
+  right: 22%;
+  height: 18px;
+  border-radius: 50%;
+  background: #020b2855;
+  filter: blur(13px);
+  pointer-events: none;
+}
+@keyframes ecosystem-atom {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (max-width: 900px) {
+  .course-ecosystem {
+    width: min(100%, 360px);
+  }
+}
+@media (max-width: 520px) {
+  .course-ecosystem {
+    width: min(100%, 310px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ecosystem-atom {
+    animation: none;
+  }
+  .ecosystem-card {
+    transition: none;
+  }
+  .ecosystem-card:hover,
+  .ecosystem-card:focus-visible {
+    transform: translateZ(4px);
+  }
+  .ecosystem-course {
+    will-change: auto;
+  }
+}

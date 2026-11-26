@@ -1,0 +1,12 @@
+.cache/
+node_modules/
+**/node_modules/
+**/.next/
+**/.next-build/
+**/.next-dev/
+**/next-env.d.ts
+**/dist/
+coverage/
+playwright-report/
+test-results/
+pnpm-lock.yaml
